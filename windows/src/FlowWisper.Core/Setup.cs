@@ -1,0 +1,29 @@
+namespace FlowWisper;
+
+public static class SetupPlan
+{
+    public enum Step
+    {
+        Run,
+        Install,
+        Upgrade,
+        Open,
+    }
+
+    public static Step Decide(bool dev, string running, string installed, string? installedVersion, string version)
+    {
+        if (dev || Same(running, installed)) return Step.Run;
+        if (installedVersion is null) return Step.Install;
+        return UpdateChecker.IsNewer(version, installedVersion) ? Step.Upgrade : Step.Open;
+    }
+
+    public static bool Same(string a, string b)
+    {
+        try { return string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase); }
+        catch { return false; }
+    }
+
+    public static string ShortcutName(string language) => "Flow Wisper";
+    public static readonly string[] ShortcutNames = ["Flow Wisper"];
+    public const string DisplayName = "Flow Wisper";
+}
