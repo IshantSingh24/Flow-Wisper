@@ -1,0 +1,37 @@
+# Mac sources compiled into the iOS app as they are (one module, so no `public`).
+# Keep these free of AppKit and of Mac-only APIs. Guard what needs AppKit with #if os(macOS), and what
+# needs the rest of the Mac app with #if !FLOWWISPER_IOS (the iOS build sets it). ios/scripts/typecheck.sh checks.
+Sources/FlowWisper/Ling.swift
+Sources/FlowWisper/AIProviders.swift
+Sources/FlowWisper/AICheck.swift
+Sources/FlowWisper/Notes.swift
+Sources/FlowWisper/HeardText.swift
+Sources/FlowWisper/MeetingEnd.swift
+Sources/FlowWisper/Localization.swift
+Sources/FlowWisper/Voices.swift
+Sources/FlowWisper/SessionStore.swift
+Sources/FlowWisper/Correction.swift
+Sources/FlowWisper/Vocabulary.swift
+Sources/FlowWisper/LiveFixes.swift
+Sources/FlowWisper/SpeakerID.swift
+Sources/FlowWisper/AudioFiles.swift
+Sources/FlowWisper/Translator.swift
+Sources/FlowWisper/Diagnostics.swift
+Sources/FlowWisper/RecordList.swift
+Sources/FlowWisper/Languages.swift
+Sources/FlowWisper/Recognition.swift
+Sources/FlowWisper/LanguageDetector.swift
+Sources/FlowWisper/CloudHearing.swift
+Sources/FlowWisper/SoundKind.swift
+Sources/FlowWisper/SpeakerProfiles.swift
+Sources/FlowWisper/FileImport.swift
+Sources/FlowWisper/ShareProjection.swift
+Sources/FlowWisper/ShareClient.swift
+Sources/FlowWisper/FolderExport.swift
+Sources/FlowWisper/RichCopy.swift
+Sources/FlowWisper/NotesEditing.swift
+Sources/FlowWisper/SpeakerEnrollment.swift
+Sources/FlowWisper/HandsFree.swift
+Sources/FlowWisper/TranscriptSearch.swift
+Sources/FlowWisper/ModelProblem.swift
+Sources/FlowWisper/RecordRefiner.swift
