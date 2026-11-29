@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Flow Wisper
+Comment=Live translated subtitles and meeting notes for what your computer plays
+Exec=@BIN@
+Icon=flowwisper
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupWMClass=FlowWisper
+StartupNotify=false
