@@ -39,7 +39,7 @@ public sealed class AppSettings
     [JsonPropertyName("fixMisheard")] public bool FixMisheard { get; set; } = true;
     [JsonPropertyName("askNames")] public bool AskNames { get; set; } = true;
     [JsonPropertyName("speak")] public bool Speak { get; set; }
-    [JsonPropertyName("talkKey")] public string TalkKey { get; set; } = Flow Wisper.TalkKey.Default;
+    [JsonPropertyName("talkKey")] public string TalkKey { get; set; } = FlowWisper.TalkKey.Default;
     [JsonPropertyName("speakFrom")] public string SpeakFrom { get; set; } = "system";
     [JsonPropertyName("speakTo")] public string SpeakTo { get; set; } = "room";
     [JsonPropertyName("speakVoices")] public Dictionary<string, string> SpeakVoices { get; set; } = [];
@@ -52,7 +52,7 @@ public sealed class AppSettings
     [JsonPropertyName("cableSpeakerNotified")] public bool CableSpeakerNotified { get; set; }
 
     [JsonIgnore] public string TargetCode => Target == "system" ? Languages.FromSystem(CultureInfo.CurrentUICulture.Name) : Target;
-    public AIConfig AIConfig() => Flow Wisper.AIConfig.From(this);
+    public AIConfig AIConfig() => FlowWisper.AIConfig.From(this);
     [JsonIgnore] public string NotesCode => NotesLanguage == "system" ? TargetCode : NotesLanguage;
 
     public static AppSettings Load()

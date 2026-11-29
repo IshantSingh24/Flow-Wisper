@@ -41,7 +41,7 @@ static class Tests
         const string home = @"C:\Users\a\AppData\Local\Programs\Flow Wisper\FlowWisper.exe";
         const string download = @"C:\Users\a\Downloads\FlowWisper-1.1.0-Windows-x64.exe";
         Equal(SetupPlan.Step.Run, SetupPlan.Decide(false, home, home, "1.4.0", "1.4.0"), "the installed copy just runs");
-        Equal(SetupPlan.Step.Run, SetupPlan.Decide(false, @"c:\users\A\appdata\local\programs\flowwisper\FLOWWISPER.EXE", home, "1.4.0", "1.4.0"), "paths compare without case");
+        Equal(SetupPlan.Step.Run, SetupPlan.Decide(false, @"c:\users\A\appdata\local\programs\flow wisper\FLOWWISPER.EXE", home, "1.4.0", "1.4.0"), "paths compare without case");
         Equal(SetupPlan.Step.Run, SetupPlan.Decide(true, download, home, null, "1.4.0"), "a dev build never installs");
         Equal(SetupPlan.Step.Install, SetupPlan.Decide(false, download, home, null, "1.4.0"), "nothing installed: install");
         Equal(SetupPlan.Step.Upgrade, SetupPlan.Decide(false, download, home, "1.3.9", "1.4.0"), "older installed: upgrade");
@@ -53,11 +53,11 @@ static class Tests
 
     public static void StringsLoadFromAReader()
     {
-        var files = new Dictionary<string, string> { ["en.lproj/Localizable.strings"] = "\"Flow Wisper\" = \"Flow Wisper\";", ["en.lproj/Windows.strings"] = "\"安装\" = \"Install\";" };
+        var files = new Dictionary<string, string> { ["en.lproj/Localizable.strings"] = "\"知了\" = \"Flow Wisper\";", ["en.lproj/Windows.strings"] = "\"安装\" = \"Install\";" };
         try
         {
             Strings.Load(p => files.GetValueOrDefault(p), "en");
-            Equal("Flow Wisper", Strings."Flow Wisper", "the Mac table");
+            Equal("Flow Wisper", Strings.L("知了"), "the Mac table");
             Equal("Install", Strings.L("安装"), "the Windows table over it");
         }
         finally { Strings.Load(Path.Combine(AppContext.BaseDirectory, "Resources"), "en"); }
@@ -1051,12 +1051,12 @@ static class Tests
         Strings.Load(Path.Combine(AppContext.BaseDirectory, "Resources"), "en");
         Equal("Live notes", Strings.L("实时纪要"), "an English string");
         Equal("没有这条", Strings.L("没有这条"), "missing keys show the Chinese");
-        Strings.Load(Path.Combine(AppContext.BaseDirectory, "Resources"), "en");
+        Strings.Load(Path.Combine(AppContext.BaseDirectory, "Resources"), "raw");
         Equal("实时纪要", Strings.L("实时纪要"), "Chinese is the key");
         Strings.Load(Path.Combine(AppContext.BaseDirectory, "Resources"), "en");
         var s = new Session { Title = "会议 11月4日 10:27", StartedAt = new DateTimeOffset(2026, 11, 4, 10, 27, 0, TimeSpan.Zero) };
         Check(!SessionStore.DisplayTitle(s).Contains('月'), "English dates whatever Windows' language: " + SessionStore.DisplayTitle(s));
-        Strings.Load(Path.Combine(AppContext.BaseDirectory, "Resources"), "en");
+        Strings.Load(Path.Combine(AppContext.BaseDirectory, "Resources"), "raw");
         var t = Strings.Parse("/* c */\n\"a \\\"b\\\"\" = \"x\\ny\";\n// line\n\"%@ 分钟\" = \"%@ min\";");
         Equal("x\ny", t["a \"b\""], "escapes");
         Equal("%@ min", t["%@ 分钟"], "placeholders kept");

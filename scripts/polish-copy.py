@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Refines English release notes in site/changelog.json with Gemini Argon (ZenMux)."""
 import json
 import os
 import re
