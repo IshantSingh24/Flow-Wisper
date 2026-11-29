@@ -1,0 +1,33 @@
+[
+  {
+    "version": "1.10.1",
+    "date": "2026-11-28",
+    "title": "Flow Wisper Launch Release",
+    "summary": "Live captions, simultaneous voice interpreting, speaker identification, and AI meeting notes across Mac, Windows, Linux, and Android.",
+    "image": null,
+    "items": [
+      {
+        "kind": "new",
+        "platforms": [
+          "mac",
+          "windows",
+          "linux",
+          "android"
+        ],
+        "title": "Live translated captions and structured meeting notes without bots.",
+        "text": "Listen directly to system audio or the room microphone, organize summaries, decisions, to-dos, and fishbone diagrams, and export to Markdown, Word, or SRT."
+      },
+      {
+        "kind": "new",
+        "platforms": [
+          "mac",
+          "windows",
+          "linux",
+          "android"
+        ],
+        "title": "Simultaneous voice interpreting and on-device speaker separation.",
+        "text": "Hold the talk key to speak in your language and deliver translated voice into calls via virtual mic (BlackHole on Mac, VB-Cable on Windows, Flow Wisper Microphone on Linux) or face to face on Android."
+      }
+    ]
+  }
+]
