@@ -27,9 +27,9 @@ Cross-language calls still break down in real time: existing caption tools eithe
   <img src="Resources/hld.png" width="100%" alt="Flow Wisper High-Level Architecture">
 </p>
 
-- **Listen & Notes Pipeline**: System audio and optional room microphone audio pass through local Voice Activity Detection (VAD) and segmentation, local speaker diarization (WeSpeaker ResNet34-LM voiceprints), speech recognition, custom term fixes, and real-time translation to drive live captions and structured notes.
-- **Simultaneous Voice Interpreting**: Holding the talk key captures your microphone, translates your reply, synthesizes natural speech, and routes audio back into any meeting app via a virtual microphone (BlackHole 2ch on Mac, VB-Cable on Windows, or Flow Wisper's native virtual microphone on Linux).
-- **Local Vault & Encrypted Share**: Audio, transcripts, speaker voiceprints, and API keys (`0600` local permissions) stay on your device, with optional Markdown/Word/SRT export and end-to-end encrypted share links.
+- **Local Audio Core**: Captures system loopback playback, room microphone input, and push-to-talk audio with local VAD chunking, and routes translated TTS speech back into calls via a virtual microphone (BlackHole 2ch on Mac, VB-Cable on Windows, native virtual mic on Linux).
+- **Speech, Translation & Voiceprint Store**: Pairs local WeSpeaker ResNet34-LM speaker diarization with on-device Apple Speech (Apple silicon) or **AI Providers** (`OpenRouter`, `ZenMux`, `OpenAI-compatible`, `Ling`) while **Fix & Sync** applies custom **Word list** fixes and streams live output to a screen-share-hidden overlay.
+- **Meeting Notes Engine, Session Vault & Encrypted Share**: Organizes live summaries, decisions, and to-dos synced to timestamps (`notes / seek()`), saves audio, transcripts, and `0600` keys locally, exports Markdown/Word/SRT, and creates end-to-end encrypted share links.
 
 ---
 
