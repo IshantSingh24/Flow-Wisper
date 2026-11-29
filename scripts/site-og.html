@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&amp;display=swap">
+<style>
+html, body { margin: 0; }
+body { word-break: keep-all; }
+.card { width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 72px 72px; background: #F3F4F6; font-family: Inter, sans-serif; color: #15171C; display: flex; gap: 40px; position: relative; overflow: hidden; }
+.left { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.top { display: flex; align-items: center; gap: 16px; }
+.top img { width: 60px; height: 60px; }
+.name { font-size: 38px; font-weight: 900; }
+.slogan { font-size: 54px; line-height: 1.12; font-weight: 900; letter-spacing: -0.02em; }
+.sub { margin-top: 18px; font-size: 26px; font-weight: 700; }
+.sub b { color: #E8552B; font-weight: 700; }
+.foot { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; color: #5A5F6B; white-space: nowrap; }
+.pill { padding: 8px 14px; border-radius: 999px; background: #FFFFFF; color: #15171C; }
+.right { flex: 0 0 420px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.notes { background: #FFFFFF; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 2px rgba(21,23,28,.06), 0 12px 32px rgba(21,23,28,.08); }
+.head { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.head span:last-child { margin-left: auto; font-size: 14px; font-weight: 600; color: #6B7080; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #E8552B; flex: none; }
+.label { font-size: 15px; font-weight: 700; color: #6B7080; }
+.decision { font-size: 19px; font-weight: 700; line-height: 1.45; }
+.todos { display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 600; line-height: 1.4; }
+.todos div { display: flex; gap: 10px; align-items: center; }
+.todos div::before { content: ""; width: 16px; height: 16px; box-sizing: border-box; border: 2px solid #15171C; border-radius: 5px; flex: none; }
+.bar { background: #15171C; color: #FFFFFF; border-radius: 18px; padding: 16px 22px; }
+.bar .s { display: flex; align-items: center; gap: 10px; font-size: 16px; color: #A9AEB8; }
+.bar .s .dot { width: 8px; height: 8px; }
+.bar .t { margin-top: 6px; font-size: 24px; font-weight: 700; text-wrap: balance; }
+.stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #E8552B; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="left">
+    <div class="top"><img src="../site/icon.svg" alt=""><span class="name">Flow Wisper</span></div>
+    <div>
+      <div class="slogan">Speak freely.<br>Understand every call.</div>
+      <div class="sub">Understand. <b>Speak up.</b> Remember.</div>
+    </div>
+    <div class="foot"><span class="pill">Free · Open source · Mac · Windows · Linux · Android</span><span>Zoom · Teams · Meet · YouTube</span></div>
+  </div>
+  <div class="right">
+    <div class="notes">
+      <div class="head"><span class="dot"></span><span>Live notes</span><span>Launch sync · 23:14</span></div>
+      <div class="label">Conclusions</div>
+      <div class="decision">Launch moves to next Thursday; feature freeze by Tuesday.</div>
+      <div class="label">To-dos</div>
+      <div class="todos"><div>Aarav: release notes by Monday</div><div>Me: check client captions</div></div>
+    </div>
+    <div class="bar"><div class="s"><span class="dot"></span><span>Listening live…</span></div><div class="t">So the launch moves to next Thursday?</div></div>
+  </div>
+  <div class="stripe"></div>
+</div>
+</body>
+</html>
