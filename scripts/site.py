@@ -12,7 +12,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT_DIR, "site")
 OUT = os.path.join(ROOT_DIR, "build", "site")
 SITE = (os.environ.get("SITE_URL") or "https://flowwisper.app/").rstrip("/") + "/"
-REPO = "https://github.com/flowwisper/flowwisper"
+REPO = "https://github.com/IshantSingh24/Flow-Wisper"
 DOWNLOAD = REPO + "/releases/latest"
 PLATFORMS = ["mac", "windows", "linux", "android"]
 ASSETS = {
@@ -197,6 +197,9 @@ def main():
             shutil.copytree(src, os.path.join(OUT, name))
         elif os.path.exists(src):
             shutil.copy2(src, OUT)
+    dash = os.path.join(ROOT_DIR, "dashboard")
+    if os.path.isdir(dash):
+        shutil.copytree(dash, os.path.join(OUT, "judge"))
     shutil.copy2(os.path.join(ROOT_DIR, "Resources", "sample", "sample.m4a"), os.path.join(OUT, SAMPLES["en"][0]))
 
     tr = strings()
